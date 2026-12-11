@@ -1,0 +1,112 @@
+.readmore {
+	--readmore-lines: 3;
+}
+
+.readmore-body {
+	line-height: inherit;
+	transition: max-height 180ms ease;
+}
+
+.readmore.is-collapsed.is-overflow .readmore-body {
+	overflow: hidden;
+}
+
+.readmore.is-fade.is-collapsed.is-overflow .readmore-body {
+	-webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1.15lh), transparent);
+	mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1.15lh), transparent);
+}
+
+.readmore.is-clickable.is-collapsed.is-overflow {
+	cursor: pointer;
+}
+
+.readmore-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	margin: 0;
+	padding: 0.15em 0 0.45em;
+	border: none !important;
+	border-radius: 0 !important;
+	background: none !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	height: auto !important;
+	min-height: 0 !important;
+	color: var(--text-muted) !important;
+	font-family: inherit;
+	font-size: var(--font-smaller);
+	font-weight: normal;
+	line-height: 1.4;
+	cursor: pointer;
+}
+
+.readmore-toggle:hover:not(:disabled) {
+	background: none !important;
+	color: var(--text-normal) !important;
+}
+
+.readmore-toggle:disabled {
+	opacity: 1;
+	cursor: default;
+}
+
+.readmore-toggle:focus-visible {
+	outline: 1px solid var(--text-faint);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.readmore-toggle::before {
+	content: "";
+	width: 0.38em;
+	height: 0.38em;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: rotate(45deg) translateY(-0.12em);
+	flex: 0 0 auto;
+}
+
+.readmore-toggle.is-open::before {
+	transform: rotate(-135deg) translateY(0.05em);
+}
+
+.cm-line.readmore-clamp {
+	overflow: hidden;
+	max-height: calc(var(--readmore-lines, 3) * 1.6em);
+	max-height: calc(var(--readmore-lines, 3) * 1lh);
+}
+
+.cm-line.readmore-fade {
+	-webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1.15lh), transparent);
+	mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1.15lh), transparent);
+}
+
+.cm-line.readmore-hidden {
+	height: 0 !important;
+	min-height: 0 !important;
+	max-height: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	border: 0 !important;
+	overflow: hidden !important;
+	line-height: 0 !important;
+}
+
+.cm-widget:has(.readmore-gone),
+.readmore-gone {
+	display: block;
+	height: 0 !important;
+	max-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	line-height: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.readmore-body,
+	.cm-line.readmore-clamp {
+		transition: none;
+	}
+}
