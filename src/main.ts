@@ -16,7 +16,6 @@ export default class ReadMorePlugin extends Plugin {
 			id: "toggle-region",
 			name: "Toggle Read More region",
 			editorCallback: (editor) => this.toggleRegion(editor),
-			hotkeys: [{ modifiers: ["Mod", "Shift"], key: "R" }],
 		});
 
 		this.addCommand({
@@ -38,7 +37,8 @@ export default class ReadMorePlugin extends Plugin {
 	}
 
 	async loadSettings(): Promise<void> {
-		this.settings = normalizeSettings(await this.loadData());
+		const stored: unknown = await this.loadData();
+		this.settings = normalizeSettings(stored);
 	}
 
 	async saveSettings(): Promise<void> {
