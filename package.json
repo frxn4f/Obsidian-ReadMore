@@ -8,7 +8,7 @@
 		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
 		"version": "node version-bump.mjs && git add manifest.json versions.json"
 	},
-	"author": "Fran",
+	"author": "FRXN",
 	"license": "MIT",
 	"devDependencies": {
 		"@types/node": "^22.10.2",
