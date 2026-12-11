@@ -4,6 +4,7 @@
 
 .readmore-body {
 	line-height: inherit;
+	max-height: var(--readmore-max-height, none);
 	transition: max-height 180ms ease;
 }
 
