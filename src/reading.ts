@@ -74,7 +74,7 @@ export class ReadingPassage extends MarkdownRenderChild {
 		this.measuring = true;
 		try {
 			if (this.expanded) {
-				setMaxHeight(this.body, "");
+				setMaxHeight(this.body, "none");
 				this.containerEl.classList.add("is-open");
 				this.containerEl.classList.remove("is-collapsed");
 				this.syncLabel();
@@ -86,7 +86,7 @@ export class ReadingPassage extends MarkdownRenderChild {
 			const overflows = this.body.scrollHeight > this.body.clientHeight + 1;
 			this.containerEl.classList.toggle("is-overflow", overflows);
 			this.containerEl.classList.toggle("is-collapsed", overflows);
-			if (!overflows) setMaxHeight(this.body, "");
+			if (!overflows) setMaxHeight(this.body, "none");
 			this.syncLabel();
 		} finally {
 			this.measuring = false;
@@ -105,7 +105,7 @@ export class ReadingPassage extends MarkdownRenderChild {
 			if (event.target !== body || event.propertyName !== "max-height") return;
 			body.removeEventListener("transitionend", finish);
 			this.animating = false;
-			if (this.expanded) setMaxHeight(body, "");
+			if (this.expanded) setMaxHeight(body, "none");
 		};
 		body.addEventListener("transitionend", finish);
 
@@ -131,7 +131,7 @@ export class ReadingPassage extends MarkdownRenderChild {
 		window.setTimeout(() => {
 			if (!this.animating) return;
 			this.animating = false;
-			if (this.expanded) setMaxHeight(body, "");
+			if (this.expanded) setMaxHeight(body, "none");
 		}, 240);
 	}
 
@@ -192,7 +192,7 @@ function enqueueSections(
 	}
 
 	for (const child of Array.from(el.children)) {
-		if (!child.instanceOf(HTMLElement) || child.closest(".readmore")) continue;
+		if (!(child instanceof HTMLElement) || child.closest(".readmore")) continue;
 		const info = ctx.getSectionInfo(child);
 		if (!info) continue;
 		const region = regions.find((item) => blockInRegion(info.lineStart, info.lineEnd, item));
@@ -240,7 +240,7 @@ function siblingRuns(parent: HTMLElement, chosen: Set<HTMLElement>): HTMLElement
 	const runs: HTMLElement[][] = [];
 	let current: HTMLElement[] | null = null;
 	for (const child of Array.from(parent.children)) {
-		if (!child.instanceOf(HTMLElement)) continue;
+		if (!(child instanceof HTMLElement)) continue;
 		if (chosen.has(child)) {
 			if (!current) {
 				current = [];
@@ -283,7 +283,7 @@ function readSourceSync(plugin: ReadMorePlugin, path: string): string | null {
 }
 
 function setMaxHeight(el: HTMLElement, value: string): void {
-	el.setCssProps({ "max-height": value });
+	el.setCssProps({ "--readmore-max-height": value });
 }
 
 async function readSource(plugin: ReadMorePlugin, path: string): Promise<string> {
