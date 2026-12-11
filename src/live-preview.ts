@@ -46,9 +46,7 @@ const expandedField = StateField.define<Set<number>>({
 
 class GoneWidget extends WidgetType {
 	toDOM(): HTMLElement {
-		const el = document.createElement("span");
-		el.className = "readmore-gone";
-		return el;
+		return createSpan({ cls: "readmore-gone" });
 	}
 
 	eq(other: WidgetType): boolean {
@@ -82,21 +80,26 @@ class LabelWidget extends WidgetType {
 	}
 
 	toDOM(view: EditorView): HTMLElement {
-		const el = document.createElement(this.interactive ? "button" : "span");
-		if (el instanceof HTMLButtonElement) el.type = "button";
-		el.className = "readmore-toggle" + (this.open ? " is-open" : "");
-		el.textContent = this.label;
-		el.setAttribute("aria-expanded", this.open ? "true" : "false");
+		const cls = this.open ? "readmore-toggle is-open" : "readmore-toggle";
+		const expanded = this.open ? "true" : "false";
 		if (!this.interactive) {
-			el.setAttribute("aria-hidden", "true");
-		} else {
-			el.addEventListener("click", (event) => {
-				event.preventDefault();
-				event.stopPropagation();
-				setPassage(view, this.plugin, this.pos, !this.open);
+			return createSpan({
+				cls,
+				text: this.label,
+				attr: { "aria-expanded": expanded, "aria-hidden": "true" },
 			});
 		}
-		return el;
+		const button = createEl("button", {
+			cls,
+			text: this.label,
+			attr: { type: "button", "aria-expanded": expanded },
+		});
+		button.addEventListener("click", (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			setPassage(view, this.plugin, this.pos, !this.open);
+		});
+		return button;
 	}
 
 	get estimatedHeight(): number {
@@ -327,10 +330,10 @@ function livePreview(plugin: ReadMorePlugin) {
 		eventHandlers: {
 			mousedown(event, view) {
 				if (!plugin.settings.clickToOpen) return false;
-				if (!(event instanceof MouseEvent) || event.button !== 0) return false;
+				if (!isMouseEvent(event) || event.button !== 0) return false;
 				if (event.shiftKey || event.metaKey || event.ctrlKey || event.altKey) return false;
-				const target = event.target;
-				if (target instanceof Element && target.closest(".readmore-toggle")) return false;
+				const target = event.targetNode;
+				if (target?.instanceOf(Element) && target.closest(".readmore-toggle")) return false;
 				if (!view.state.field(editorLivePreviewField, false)) return false;
 				const pos = view.posAtCoords({ x: event.clientX, y: event.clientY });
 				if (pos == null) return false;
@@ -342,6 +345,10 @@ function livePreview(plugin: ReadMorePlugin) {
 			},
 		},
 	});
+}
+
+function isMouseEvent(event: Event): event is MouseEvent {
+	return (event as UIEvent).instanceOf(MouseEvent);
 }
 
 function collapsedAt(view: EditorView, plugin: ReadMorePlugin, offset: number): ReadMoreRegion | null {
