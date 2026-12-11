@@ -13,9 +13,9 @@ Until ReadMore is in the community plugin list, install it from a GitHub release
 
 ## Mark a passage
 
-In the editor, put the cursor in a paragraph, or select one or more paragraphs. Press `Ctrl+Shift+R` on Windows or Linux, or `Cmd+Shift+R` on Mac. The same shortcut takes the fold off.
+In the editor, put the cursor in a paragraph, or select one or more paragraphs. Open the command palette and run `Toggle Read More region`. The same command takes the fold off.
 
-You can change the shortcut under Settings → Hotkeys. Search for `Toggle Read More region`.
+You can give that command a shortcut under Settings → Hotkeys. Search for `Toggle Read More region`.
 
 You can also type the marks yourself. Each one goes on its own line:
 
