@@ -332,8 +332,8 @@ function livePreview(plugin: ReadMorePlugin) {
 				if (!plugin.settings.clickToOpen) return false;
 				if (!isMouseEvent(event) || event.button !== 0) return false;
 				if (event.shiftKey || event.metaKey || event.ctrlKey || event.altKey) return false;
-				const target = event.targetNode;
-				if (target?.instanceOf(Element) && target.closest(".readmore-toggle")) return false;
+				const target = event.target;
+				if (target instanceof Element && target.closest(".readmore-toggle")) return false;
 				if (!view.state.field(editorLivePreviewField, false)) return false;
 				const pos = view.posAtCoords({ x: event.clientX, y: event.clientY });
 				if (pos == null) return false;
@@ -348,7 +348,7 @@ function livePreview(plugin: ReadMorePlugin) {
 }
 
 function isMouseEvent(event: Event): event is MouseEvent {
-	return (event as UIEvent).instanceOf(MouseEvent);
+	return event instanceof MouseEvent;
 }
 
 function collapsedAt(view: EditorView, plugin: ReadMorePlugin, offset: number): ReadMoreRegion | null {
