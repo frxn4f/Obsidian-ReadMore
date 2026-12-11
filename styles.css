@@ -12,8 +12,18 @@
 }
 
 .readmore.is-fade.is-collapsed.is-overflow .readmore-body {
-	-webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1.15lh), transparent);
-	mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1.15lh), transparent);
+	position: relative;
+}
+
+.readmore.is-fade.is-collapsed.is-overflow .readmore-body::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 1.4em;
+	background: linear-gradient(to bottom, transparent, var(--background-primary));
+	pointer-events: none;
 }
 
 .readmore.is-clickable.is-collapsed.is-overflow {
@@ -26,14 +36,14 @@
 	gap: 0.35em;
 	margin: 0;
 	padding: 0.15em 0 0.45em;
-	border: none !important;
-	border-radius: 0 !important;
-	background: none !important;
-	background-color: transparent !important;
-	box-shadow: none !important;
-	height: auto !important;
-	min-height: 0 !important;
-	color: var(--text-muted) !important;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	background-color: transparent;
+	box-shadow: none;
+	height: auto;
+	min-height: 0;
+	color: var(--text-muted);
 	font-family: inherit;
 	font-size: var(--font-smaller);
 	font-weight: normal;
@@ -42,8 +52,9 @@
 }
 
 .readmore-toggle:hover:not(:disabled) {
-	background: none !important;
-	color: var(--text-normal) !important;
+	background: transparent;
+	background-color: transparent;
+	color: var(--text-normal);
 }
 
 .readmore-toggle:disabled {
@@ -71,42 +82,43 @@
 	transform: rotate(-135deg) translateY(0.05em);
 }
 
-.cm-line.readmore-clamp {
+.markdown-source-view.mod-cm6 .cm-line.readmore-clamp {
 	overflow: hidden;
-	max-height: calc(var(--readmore-lines, 3) * 1.6em);
 	max-height: calc(var(--readmore-lines, 3) * 1lh);
 }
 
-.cm-line.readmore-fade {
-	-webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1.15lh), transparent);
-	mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1.15lh), transparent);
+.markdown-source-view.mod-cm6 .cm-line.readmore-fade {
+	background-image: linear-gradient(to bottom, transparent, var(--background-primary));
+	background-repeat: no-repeat;
+	background-position: bottom;
+	background-size: 100% 1.4em;
 }
 
-.cm-line.readmore-hidden {
-	height: 0 !important;
-	min-height: 0 !important;
-	max-height: 0 !important;
-	padding-top: 0 !important;
-	padding-bottom: 0 !important;
-	border: 0 !important;
-	overflow: hidden !important;
-	line-height: 0 !important;
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.readmore-hidden {
+	height: 0;
+	min-height: 0;
+	max-height: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	border-width: 0;
+	overflow: hidden;
+	line-height: 0;
 }
 
-.cm-widget:has(.readmore-gone),
+.cm-widget.readmore-gone,
 .readmore-gone {
 	display: block;
-	height: 0 !important;
-	max-height: 0 !important;
-	margin: 0 !important;
-	padding: 0 !important;
-	overflow: hidden !important;
-	line-height: 0 !important;
+	height: 0;
+	max-height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	line-height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.readmore-body,
-	.cm-line.readmore-clamp {
+	.markdown-source-view.mod-cm6 .cm-line.readmore-clamp {
 		transition: none;
 	}
 }
