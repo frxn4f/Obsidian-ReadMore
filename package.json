@@ -1,6 +1,6 @@
 {
 	"name": "readmore",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Fold a passage after a few lines, and open the rest when you want it.",
 	"main": "main.js",
 	"scripts": {
