@@ -1,7 +1,7 @@
 {
 	"id": "readmore",
 	"name": "ReadMore",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.5.0",
 	"description": "Fold a passage after a few lines, and open the rest when you want it.",
 	"author": "FRXN",
